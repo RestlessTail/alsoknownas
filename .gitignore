@@ -1,0 +1,15 @@
+.Rhistory
+.RData
+.Ruserdata
+
+.Rproj.user/
+
+.Rcheck/
+*.Rcheck/
+
+# RStudio
+*.Rproj
+
+# OS
+.DS_Store
+Thumbs.db
