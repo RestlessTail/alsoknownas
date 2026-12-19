@@ -7,11 +7,11 @@ write_source <- function(lines) {
   path
 }
 
-# Run check() on a temporary .R file, then remove it.
+# Run check_aka() on a temporary .R file, then remove it.
 check_source <- function(lines) {
   path <- write_source(lines)
   on.exit(unlink(path), add = TRUE)
-  suppressMessages(check(path))
+  suppressMessages(check_aka(path))
 }
 
 # Evaluate code in an environment where the package's exports are available.

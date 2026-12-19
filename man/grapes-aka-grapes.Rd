@@ -21,10 +21,10 @@ Associate a default constant expression with a symbolic name using
 \details{
 The operator evaluates and returns the expression on the left-hand
 side. The name on the right-hand side is not evaluated. It serves
-as an identifier for source-code rewriting by [rewrite()].
+as an identifier for source-code rewriting by [rewrite_aka()].
 
 Whether the expression and name follow the package conventions can
-be checked with [check()].
+be checked with [check_aka()].
 }
 \examples{
 max_size <- 100L \%aka\% max_size

@@ -18,13 +18,13 @@
 #'
 #' @examples
 #' \dontrun{
-#' check("R/constants.R")
+#' check_aka("R/constants.R")
 #' }
-check <- function (file) {
+check_aka <- function (file) {
   ast <- parse(file, keep.source = FALSE)
   alias.list <- new.env(parent = emptyenv())
 
-  check.ast <- function(node) {
+  check_ast <- function(node) {
     is.aka <- is.call(node) && identical(node[[1L]], as.name("%aka%"))
 
     if (is.aka) {
@@ -72,7 +72,7 @@ check <- function (file) {
       if (identical(children[[i]], quote(expr = ))) {
         next
       }
-      if (!check.ast(children[[i]])) {
+      if (!check_ast(children[[i]])) {
         return(FALSE)
       }
     }
@@ -80,5 +80,5 @@ check <- function (file) {
     return(TRUE)
   }
 
-  return(check.ast(ast))
+  return(check_ast(ast))
 }

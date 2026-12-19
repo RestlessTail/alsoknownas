@@ -24,12 +24,12 @@
 #' # Suppose model.R contains:
 #' # fit(data, confidence = 0.95 %aka% confidence)
 #'
-#' rewrite("model.R", confidence = 0.99)
+#' rewrite_aka("model.R", confidence = 0.99)
 #'
 #' # Overwrite the original file
-#' rewrite("model.R", confidence = 0.99, override = TRUE)
+#' rewrite_aka("model.R", confidence = 0.99, override = TRUE)
 #' }
-rewrite <- function (file, ..., override = FALSE) {
+rewrite_aka <- function (file, ..., override = FALSE) {
   lines <- readLines(file, warn = FALSE)
   replacements <- list(...)
 
