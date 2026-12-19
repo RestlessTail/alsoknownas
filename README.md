@@ -24,7 +24,7 @@ being easy to modify when needed.
 
 ```r
 # Install from GitHub
-# remotes::install_github("RestlessTail/alsoknownas")
+remotes::install_github("RestlessTail/alsoknownas")
 ```
 
 ## Usage
