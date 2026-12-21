@@ -27,3 +27,7 @@ test_that("check_aka() returns FALSE for consecutive %aka% nesting", {
   expect_message(result <- check_aka(path))
   expect_false(result)
 })
+
+test_that("check_aka() accepts non-ASCII constants and names", {
+  expect_true(check_source('v <- "Hello你好World世界" %aka% 你好hELLO世界wORLD'))
+})

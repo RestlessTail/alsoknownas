@@ -61,7 +61,7 @@ rewrite_aka <- function (file, ..., override = FALSE) {
       k <- which(pd$parent == pd$id[k] & pd$token == "SYMBOL")
     }
     if (length(k) == 1 && pd$token[k] == "SYMBOL") {
-      key <- pd$text[k]
+      key <- sub("^`(.*)`$", "\\1", pd$text[k])
     } else {
       warning("%aka%: rhs must be a name; not replaced.")
       next

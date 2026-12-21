@@ -81,3 +81,24 @@ test_that("rewrite_aka() accepts a replacement value that deparse splits across 
   env <- eval_source(out)
   expect_identical(env$v, value)
 })
+
+test_that("rewrite_aka() handles non-ASCII constants and names", {
+  path <- write_source('v <- "Hello你好World世界" %aka% 你好hELLO世界wORLD')
+  on.exit(unlink(path), add = TRUE)
+
+  out <- rewrite_aka(path, 你好hELLO世界wORLD = "👋🌍")
+
+  env <- eval_source(out)
+  expect_identical(env$v, "👋🌍")
+  expect_true(grepl("你好hELLO世界wORLD", out, fixed = TRUE))
+})
+
+test_that("rewrite_aka() replaces a backticked name", {
+  path <- write_source('v <- "Hello你好World世界" %aka% `👋🌍`')
+  on.exit(unlink(path), add = TRUE)
+
+  out <- rewrite_aka(path, `👋🌍` = "你好hELLO世界wORLD")
+
+  env <- eval_source(out)
+  expect_identical(env$v, "你好hELLO世界wORLD")
+})
